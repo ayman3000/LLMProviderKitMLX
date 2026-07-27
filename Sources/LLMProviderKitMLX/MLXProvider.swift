@@ -120,7 +120,10 @@ public actor MLXProvider: LLMProvider {
         if let existing = containers[modelID] { return existing }
         let container = try await LLMModelFactory.shared.loadContainer(
             configuration: ModelConfiguration(id: modelID)
-        ) { _ in }
+        ) { progress in
+            // First-use weight download — surface progress to any UI.
+            MLXDownloadReporter.shared.report(model: modelID, fraction: progress.fractionCompleted)
+        }
         containers[modelID] = container
         return container
     }
