@@ -23,5 +23,12 @@ let package = Package(
                 .product(name: "MLXLMCommon", package: "mlx-swift-examples"),
             ]
         ),
+        .testTarget(
+            name: "LLMProviderKitMLXTests",
+            dependencies: [
+                "LLMProviderKitMLX",
+                .product(name: "LLMProviderKit", package: "LLMProviderKit"),
+            ]
+        ),
     ]
 )
